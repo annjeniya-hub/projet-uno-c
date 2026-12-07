@@ -1,4 +1,4 @@
-CC = "C:/Program Files/CodeBlocks/MinGW/bin/gcc.exe"
+CC ?= gcc
 CFLAGS = -std=c11 -Wall -Wextra -Iinclude
 TARGET = uno_proto.exe
 
