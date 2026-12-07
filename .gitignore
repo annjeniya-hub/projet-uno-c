@@ -1,0 +1,4 @@
+*.o
+uno_proto
+*.exe
+.vscode/
