@@ -1,4 +1,5 @@
 #include "config.h"
+#include "card.h"
 #include <stdio.h>
 
 int main(void) {
