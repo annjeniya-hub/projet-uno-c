@@ -4,97 +4,99 @@
 #include <string.h>
 #include <ctype.h>
 
-static char *trim(char *str) {
-    char *end;
+/* Enleve les espaces au debut et a la fin d'une chaine */
+static char *nettoyer(char *str) {
+    char *fin;
     while (isspace((unsigned char)*str)) {
         str++;
     }
     if (*str == '\0') {
         return str;
     }
-    end = str + strlen(str) - 1;
-    while (end > str && isspace((unsigned char)*end)) {
-        *end = '\0';
-        end--;
+    fin = str + strlen(str) - 1;
+    while (fin > str && isspace((unsigned char)*fin)) {
+        *fin = '\0';
+        fin--;
     }
     return str;
 }
 
-void config_set_defaults(GameConfig *cfg) {
+void config_par_defaut(ConfigJeu *cfg) {
     if (!cfg) {
         return;
     }
-    cfg->nb_players = 3;
-    cfg->start_cards = 7;
-    cfg->missions_visible = 0;
-    cfg->bonus_points = 50;
+    cfg->nb_joueurs = 3;
+    cfg->cartes_depart = 7;
+    cfg->missions_visibles = 0;
+    cfg->points_bonus = 50;
 }
 
-int config_load(const char *path, GameConfig *cfg) {
-    FILE *file;
-    char line[256];
+int config_charger(const char *chemin, ConfigJeu *cfg) {
+    FILE *fichier;
+    char ligne[256];
 
     if (!cfg) {
         return 0;
     }
-    config_set_defaults(cfg);
+    config_par_defaut(cfg);
 
-    file = fopen(path, "r");
-    if (!file) {
-        fprintf(stderr, "Attention : impossible d'ouvrir %s, valeurs par defaut utilisees.\n", path);
+    fichier = fopen(chemin, "r");
+    if (!fichier) {
+        fprintf(stderr, "Attention : impossible d'ouvrir %s, valeurs par defaut utilisees.\n", chemin);
         return 0;
     }
 
-    while (fgets(line, sizeof(line), file) != NULL) {
-        char *eq;
-        char *key;
-        char *val_str;
-        char *endptr;
-        long val;
+    while (fgets(ligne, sizeof(ligne), fichier) != NULL) {
+        char *egal;
+        char *cle;
+        char *texte_valeur;
+        char *fin;
+        long valeur;
 
-        line[strcspn(line, "\r\n")] = '\0';
-        key = trim(line);
+        ligne[strcspn(ligne, "\r\n")] = '\0';
+        cle = nettoyer(ligne);
 
-        if (key[0] == '\0' || key[0] == '#') {
+        /* Ligne vide ou commentaire */
+        if (cle[0] == '\0' || cle[0] == '#') {
             continue;
         }
 
-        eq = strchr(key, '=');
-        if (!eq) {
+        egal = strchr(cle, '=');
+        if (!egal) {
             continue;
         }
 
-        *eq = '\0';
-        key = trim(key);
-        val_str = trim(eq + 1);
+        *egal = '\0';
+        cle = nettoyer(cle);
+        texte_valeur = nettoyer(egal + 1);
 
-        val = strtol(val_str, &endptr, 10);
-        if (val_str[0] == '\0' || *endptr != '\0') {
+        valeur = strtol(texte_valeur, &fin, 10);
+        if (texte_valeur[0] == '\0' || *fin != '\0') {
             continue;
         }
 
-        if (strcmp(key, "nb_players") == 0 && val >= 2 && val <= 4) {
-            cfg->nb_players = (int)val;
-        } else if (strcmp(key, "start_cards") == 0 && val > 0) {
-            cfg->start_cards = (int)val;
-        } else if (strcmp(key, "missions_visible") == 0 && (val == 0 || val == 1)) {
-            cfg->missions_visible = (int)val;
-        } else if (strcmp(key, "bonus_points") == 0 && val >= 0) {
-            cfg->bonus_points = (int)val;
+        if (strcmp(cle, "nb_joueurs") == 0 && valeur >= 2 && valeur <= 4) {
+            cfg->nb_joueurs = (int)valeur;
+        } else if (strcmp(cle, "cartes_depart") == 0 && valeur > 0) {
+            cfg->cartes_depart = (int)valeur;
+        } else if (strcmp(cle, "missions_visibles") == 0 && (valeur == 0 || valeur == 1)) {
+            cfg->missions_visibles = (int)valeur;
+        } else if (strcmp(cle, "points_bonus") == 0 && valeur >= 0) {
+            cfg->points_bonus = (int)valeur;
         }
     }
 
-    fclose(file);
+    fclose(fichier);
     return 1;
 }
 
-void config_print(const GameConfig *cfg) {
+void config_afficher(const ConfigJeu *cfg) {
     if (!cfg) {
         return;
     }
     printf("=== Configuration UNO ===\n");
-    printf("Nombre de joueurs : %d\n", cfg->nb_players);
-    printf("Cartes de depart  : %d\n", cfg->start_cards);
-    printf("Missions visibles : %s\n", cfg->missions_visible ? "oui" : "non");
-    printf("Points bonus      : %d\n", cfg->bonus_points);
+    printf("Nombre de joueurs : %d\n", cfg->nb_joueurs);
+    printf("Cartes de depart  : %d\n", cfg->cartes_depart);
+    printf("Missions visibles : %s\n", cfg->missions_visibles ? "oui" : "non");
+    printf("Points bonus      : %d\n", cfg->points_bonus);
 }
