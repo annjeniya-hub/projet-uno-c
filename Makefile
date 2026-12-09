@@ -2,7 +2,7 @@ CC ?= gcc
 CFLAGS = -std=c11 -Wall -Wextra -Iinclude
 TARGET = uno_proto.exe
 
-SRCS = src/main.c src/config.c src/carte.c src/paquet.c src/joueur.c
+SRCS = src/main.c src/config.c src/carte.c src/paquet.c src/joueur.c src/partie.c
 OBJS = $(SRCS:.c=.o)
 
 all: $(TARGET)

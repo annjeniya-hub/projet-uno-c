@@ -50,3 +50,11 @@ Carte piocher(Paquet *p) {
     p->nb_cartes--;
     return p->cartes[p->nb_cartes];
 }
+
+void recharger_pioche(Paquet *pioche, Paquet *defausse) {
+    while (defausse->nb_cartes > 0) {
+        pioche->cartes[pioche->nb_cartes] = piocher(defausse);
+        pioche->nb_cartes++;
+    }
+    melanger_paquet(pioche);
+}

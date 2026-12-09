@@ -19,4 +19,7 @@ void melanger_paquet(Paquet *p);
 /* Retire et retourne la carte du dessus du paquet */
 Carte piocher(Paquet *p);
 
+/* Remet les cartes de la defausse dans la pioche et melange */
+void recharger_pioche(Paquet *pioche, Paquet *defausse);
+
 #endif

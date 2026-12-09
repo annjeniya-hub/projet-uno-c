@@ -32,6 +32,9 @@ typedef struct {
     Valeur valeur;
 } Carte;
 
+/* Retourne le nom d'une couleur, par exemple "Rouge" */
+const char *couleur_en_texte(Couleur couleur);
+
 /* Affiche une carte dans le terminal, par exemple [Rouge 7] */
 void afficher_carte(const Carte *carte);
 

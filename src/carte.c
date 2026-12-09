@@ -1,7 +1,7 @@
 #include "carte.h"
 #include <stdio.h>
 
-static const char *couleur_en_texte(Couleur couleur) {
+const char *couleur_en_texte(Couleur couleur) {
     switch (couleur) {
         case BLEU:  return "Bleu";
         case JAUNE: return "Jaune";
