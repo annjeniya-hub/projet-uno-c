@@ -22,3 +22,13 @@ fclean: clean
 re: fclean all
 
 .PHONY: all clean fclean re
+
+# ----- Interface graphique (Raylib) -----
+RAYLIB   = C:/raylib
+GUI_SRCS = src/main_ig.c src/config.c src/carte.c src/paquet.c src/joueur.c src/partie.c
+GUI_LIBS = -L$(RAYLIB)/lib -lraylib -lopengl32 -lgdi32 -lwinmm
+
+gui:
+	gcc $(CFLAGS) -I$(RAYLIB)/include -o uno_gui.exe $(GUI_SRCS) $(GUI_LIBS)
+
+.PHONY: gui
